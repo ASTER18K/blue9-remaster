@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+#
+# blue9-remaster-menu-left
+#
+# Keep the global menu at the left end of the panel, next to the Apple menu.
+#
+# Why this is needed: xfce4-panel 4.20 puts every external plugin in a box
+# and packs it with "expand, do not fill" (panel-plugin-external-wrapper-x11.c:
+# gtk_box_pack_start (..., TRUE, FALSE, 0)). A plugin that asks to expand is
+# therefore centred in the space it gets. The AppMenu plugin 25.04, which is
+# what Debian 13 ships, turns its own "expand" option on every time it starts
+# (xfce4-plugin-appmenu.vala: this.set_expand(true)), so the menu sits in the
+# middle of the panel, and switching the option off by hand lasts until the
+# next login.
+#
+# The plugin does follow its "expand" property in xfconf while it runs. This
+# script switches the property off and then waits for changes on the panel
+# channel, so the plugin is corrected again whenever it starts: at login,
+# after "xfce4-panel -r" and after a panel layout is loaded.
+#
+# It is started from /etc/xdg/autostart and by the blue9-remaster user steps.
+# One copy per session: a second one exits at once.
+
+set -u
+
+CHANNEL="xfce4-panel"
+
+command -v xfconf-query >/dev/null 2>&1 || exit 0
+
+lock="${XDG_RUNTIME_DIR:-/tmp}/blue9-remaster-menu-left.${DISPLAY:-none}.lock"
+lock="${lock//:/_}"
+exec 9>"$lock" || exit 0
+flock -n 9 || exit 0
+
+fix() {
+    local line plugin prop value
+    while IFS= read -r line; do
+        # "/plugins/plugin-3    appmenu"
+        case "$line" in
+            /plugins/plugin-*[[:space:]]appmenu) ;;
+            *) continue ;;
+        esac
+        plugin=${line%%[[:space:]]*}
+        case "$plugin" in /plugins/plugin-*/*) continue ;; esac
+        # The plugin stores its options under a doubled path. The plain path
+        # is checked as well in case a later version corrects that.
+        for prop in "${plugin}${plugin}/expand" "${plugin}/expand"; do
+            value=$(xfconf-query -c "$CHANNEL" -p "$prop" 2>/dev/null) || continue
+            if [ "$value" = "true" ]; then
+                xfconf-query -c "$CHANNEL" -p "$prop" -s false 2>/dev/null
+            fi
+        done
+    done < <(xfconf-query -c "$CHANNEL" -l -v 2>/dev/null)
+}
+
+fix
+
+# xfconf-query -m prints one line for every property that changes and ends
+# when the session bus goes away, which ends this script with the session.
+# The lock is closed for it, and it is stopped together with this script, so
+# that nothing keeps the lock afterwards.
+exec 3< <(exec xfconf-query -c "$CHANNEL" -m 2>/dev/null 9>&-)
+monitor=$!
+trap 'kill "$monitor" 2>/dev/null' EXIT
+trap 'exit 0' TERM INT HUP
+
+while IFS= read -r event <&3; do
+    case "$event" in
+        *"/plugins/plugin-"*) fix ;;
+    esac
+done

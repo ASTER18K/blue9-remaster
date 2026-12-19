@@ -1,0 +1,112 @@
+# Icon name aliases.
+#
+# Tray applications ask the icon theme for icons by name. Anything listed
+# here is copied into NineIcons under the alias name, so the tray draws the
+# Platinum version instead of falling through to Adwaita.
+#
+# Format:  <name the app asks for>   <icon in this resource set>
+# Lines starting with # are ignored.
+#
+# To cover something else you see in the tray, add a line and re-run
+#   sudo ./blue9-remaster.sh system
+#
+# Icons that ship raw pixmaps over D-Bus instead of a name cannot be
+# replaced this way. Those are the only ones that stay as they are.
+
+# --- nm-applet (network-manager-applet). Names read out of the 1.36
+# --- binary with strings(1); every one goes through the icon theme.
+nm-device-wired                network-wired-symbolic
+nm-device-wireless             network-wireless-signal-good-symbolic
+nm-device-wwan                 blue9-remaster-wwan
+nm-wwan-tower                  blue9-remaster-wwan
+nm-no-connection               network-offline-symbolic
+nm-adhoc                       network-wireless-signal-ok-symbolic
+nm-signal-00                   network-wireless-signal-none-symbolic
+nm-signal-25                   network-wireless-signal-weak-symbolic
+nm-signal-50                   network-wireless-signal-ok-symbolic
+nm-signal-75                   network-wireless-signal-good-symbolic
+nm-signal-100                  network-wireless-signal-excellent-symbolic
+nm-secure-lock                 blue9-remaster-lock-small
+nm-vpn-active-lock             blue9-remaster-lock-small
+nm-insecure-warn               blue9-remaster-warning
+nm-mb-roam                     blue9-remaster-wwan
+nm-tech-cdma-1x                blue9-remaster-wwan
+nm-tech-edge                   blue9-remaster-wwan
+nm-tech-evdo                   blue9-remaster-wwan
+nm-tech-gprs                   blue9-remaster-wwan
+nm-tech-hspa                   blue9-remaster-wwan
+nm-tech-lte                    blue9-remaster-wwan
+nm-tech-umts                   blue9-remaster-wwan
+
+# --- nm-applet connecting animation, nm-stage%02d-connecting%02d
+nm-stage01-connecting01     network-wireless-signal-weak-symbolic
+nm-stage01-connecting02     network-wireless-signal-weak-symbolic
+nm-stage01-connecting03     network-wireless-signal-weak-symbolic
+nm-stage01-connecting04     network-wireless-signal-weak-symbolic
+nm-stage01-connecting05     network-wireless-signal-weak-symbolic
+nm-stage01-connecting06     network-wireless-signal-weak-symbolic
+nm-stage01-connecting07     network-wireless-signal-weak-symbolic
+nm-stage01-connecting08     network-wireless-signal-weak-symbolic
+nm-stage01-connecting09     network-wireless-signal-weak-symbolic
+nm-stage01-connecting10     network-wireless-signal-weak-symbolic
+nm-stage01-connecting11     network-wireless-signal-weak-symbolic
+nm-stage02-connecting01     network-wireless-signal-weak-symbolic
+nm-stage02-connecting02     network-wireless-signal-weak-symbolic
+nm-stage02-connecting03     network-wireless-signal-weak-symbolic
+nm-stage02-connecting04     network-wireless-signal-weak-symbolic
+nm-stage02-connecting05     network-wireless-signal-weak-symbolic
+nm-stage02-connecting06     network-wireless-signal-weak-symbolic
+nm-stage02-connecting07     network-wireless-signal-weak-symbolic
+nm-stage02-connecting08     network-wireless-signal-weak-symbolic
+nm-stage02-connecting09     network-wireless-signal-weak-symbolic
+nm-stage02-connecting10     network-wireless-signal-weak-symbolic
+nm-stage02-connecting11     network-wireless-signal-weak-symbolic
+nm-stage03-connecting01     network-wireless-signal-weak-symbolic
+nm-stage03-connecting02     network-wireless-signal-weak-symbolic
+nm-stage03-connecting03     network-wireless-signal-weak-symbolic
+nm-stage03-connecting04     network-wireless-signal-weak-symbolic
+nm-stage03-connecting05     network-wireless-signal-weak-symbolic
+nm-stage03-connecting06     network-wireless-signal-weak-symbolic
+nm-stage03-connecting07     network-wireless-signal-weak-symbolic
+nm-stage03-connecting08     network-wireless-signal-weak-symbolic
+nm-stage03-connecting09     network-wireless-signal-weak-symbolic
+nm-stage03-connecting10     network-wireless-signal-weak-symbolic
+nm-stage03-connecting11     network-wireless-signal-weak-symbolic
+
+# --- nm-applet VPN connecting animation, nm-vpn-connecting%02d
+nm-vpn-connecting01           blue9-remaster-lock-small
+nm-vpn-connecting02           blue9-remaster-lock-small
+nm-vpn-connecting03           blue9-remaster-lock-small
+nm-vpn-connecting04           blue9-remaster-lock-small
+nm-vpn-connecting05           blue9-remaster-lock-small
+nm-vpn-connecting06           blue9-remaster-lock-small
+nm-vpn-connecting07           blue9-remaster-lock-small
+nm-vpn-connecting08           blue9-remaster-lock-small
+nm-vpn-connecting09           blue9-remaster-lock-small
+nm-vpn-connecting10           blue9-remaster-lock-small
+nm-vpn-connecting11           blue9-remaster-lock-small
+nm-vpn-connecting12           blue9-remaster-lock-small
+nm-vpn-connecting13           blue9-remaster-lock-small
+nm-vpn-connecting14           blue9-remaster-lock-small
+
+# --- generic names other tray helpers reuse
+network-transmit-receive       network-wired-symbolic
+network-idle                   network-wired-symbolic
+network-error                  network-offline-symbolic
+dialog-error                   blue9-remaster-warning
+dialog-warning                 blue9-remaster-warning
+dialog-password                blue9-remaster-key
+changes-prevent                blue9-remaster-lock-small
+security-high                  blue9-remaster-lock-small
+audio-volume-high              audio-volume-high-symbolic
+audio-volume-medium            audio-volume-medium-symbolic
+audio-volume-low               audio-volume-low-symbolic
+audio-volume-muted             audio-volume-muted-symbolic
+
+# --- Lock names that NineIcons links to status/locked, a picture it does
+# --- not ship. Without these the names have no icon in the theme at all.
+xfce-system-lock               blue9-remaster-lock-small
+gnome-lockscreen               blue9-remaster-lock-small
+lock                           blue9-remaster-lock-small
+nm-vpn-standalone-lock         blue9-remaster-lock-small
+system-config-securitylevel    blue9-remaster-lock-small

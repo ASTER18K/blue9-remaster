@@ -1,0 +1,73 @@
+/configver 2
+/panels [<1>, <2>, <3>]
+/panels/dark-mode true
+/panels/panel-1/icon-size uint32 16
+/panels/panel-1/length uint32 100
+/panels/panel-1/plugin-ids [<2>, <1>, <3>, <5>, <6>, <10>, <11>, <12>, <13>]
+/panels/panel-1/position 'p=6;x=0;y=0'
+/panels/panel-1/position-locked true
+/panels/panel-1/size uint32 26
+/panels/panel-2/autohide-behavior uint32 1
+/panels/panel-2/disable-struts true
+/panels/panel-2/icon-size uint32 16
+/panels/panel-2/length uint32 1
+/panels/panel-2/length-adjust true
+/panels/panel-2/mode uint32 0
+/panels/panel-2/nrows uint32 1
+/panels/panel-2/plugin-ids [<21>, <22>, <23>, <24>, <25>]
+/panels/panel-2/position 'p=8;x=0;y=0'
+/panels/panel-2/position-locked true
+/panels/panel-2/size uint32 22
+/panels/panel-3/autohide-behavior uint32 1
+/panels/panel-3/disable-struts true
+/panels/panel-3/icon-size uint32 16
+/panels/panel-3/length uint32 1
+/panels/panel-3/length-adjust true
+/panels/panel-3/mode uint32 0
+/panels/panel-3/nrows uint32 1
+/panels/panel-3/plugin-ids [<30>]
+/panels/panel-3/position 'p=4;x=0;y=0'
+/panels/panel-3/position-locked true
+/panels/panel-3/size uint32 24
+/plugins/plugin-1 'applicationsmenu'
+/plugins/plugin-1/button-icon '/usr/share/icons/NineIcons/menu/apple.png'
+/plugins/plugin-1/button-title ''
+/plugins/plugin-1/small false
+/plugins/plugin-10 'notification-plugin'
+/plugins/plugin-11 'separator'
+/plugins/plugin-11/style uint32 0
+/plugins/plugin-12 'clock'
+/plugins/plugin-12/digital-layout uint32 3
+/plugins/plugin-12/digital-time-font 'Charcoal 9'
+/plugins/plugin-12/digital-time-format '%I:%M %p'
+/plugins/plugin-13 'separator'
+/plugins/plugin-13/style uint32 0
+/plugins/plugin-2 'separator'
+/plugins/plugin-2/style uint32 0
+/plugins/plugin-21 'pulseaudio'
+/plugins/plugin-21/enable-keyboard-shortcuts true
+/plugins/plugin-21/known-players 'audacious'
+/plugins/plugin-21/show-notifications true
+/plugins/plugin-22 'power-manager-plugin'
+/plugins/plugin-23 'launcher'
+/plugins/plugin-23/disable-tooltips false
+/plugins/plugin-23/items [<'blue9-remaster-monitors.desktop'>]
+/plugins/plugin-23/show-label false
+/plugins/plugin-24 'separator'
+/plugins/plugin-24/style uint32 1
+/plugins/plugin-25 'launcher'
+/plugins/plugin-25/disable-tooltips false
+/plugins/plugin-25/items [<'blue9-remaster-strip-tab.desktop'>]
+/plugins/plugin-25/show-label false
+/plugins/plugin-3 'appmenu'
+/plugins/plugin-30 'tasklist'
+/plugins/plugin-30/flat-buttons false
+/plugins/plugin-30/grouping true
+/plugins/plugin-30/include-all-workspaces false
+/plugins/plugin-30/show-handle false
+/plugins/plugin-30/show-labels false
+/plugins/plugin-5 'separator'
+/plugins/plugin-5/expand true
+/plugins/plugin-5/style uint32 0
+/plugins/plugin-6 'systray'
+/plugins/plugin-6/square-icons true

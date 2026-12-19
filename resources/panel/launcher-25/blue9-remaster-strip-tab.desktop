@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Control Strip
+Comment=Collapse or expand the Control Strip
+Exec=/usr/local/bin/blue9-remaster-strip-toggle
+Icon=blue9-remaster-strip-tab
+Terminal=false
+StartupNotify=false

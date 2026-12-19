@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+#
+# Cycle the Control Strip and the Application Switcher through their three
+# visibility states, the way the Mac OS 9 tab collapsed the strip.
+#
+# xfce4-panel has no collapse-to-tab of its own, so this drives
+# autohide-behavior. Values are from panel/panel-window.c:
+#   AUTOHIDE_BEHAVIOR_NEVER = 0, INTELLIGENTLY = 1, ALWAYS = 2
+#
+#   0  always visible, maximised windows stop above it
+#   1  hides while a window is under it, returns when you touch the edge
+#   2  always collapsed to the screen edge
+#
+# In state 0 the two panels reserve their height at the bottom edge, so a
+# maximised window ends above them. In the other states they reserve nothing
+# and a maximised window fills the screen down to the edge. The panel calls
+# that option enable-struts. Older releases called it disable-struts and
+# migrate it when they start, so both are written.
+#
+# Usage: blue9-remaster-strip-toggle [panel-id ...]   (default: panel-2 panel-3)
+set -euo pipefail
+
+PANELS=("$@")
+[ "${#PANELS[@]}" -gt 0 ] || PANELS=(panel-2 panel-3)
+
+command -v xfconf-query >/dev/null 2>&1 || {
+    printf 'xfconf-query not found\n' >&2
+    exit 1
+}
+
+current=$(xfconf-query -c xfce4-panel -p "/panels/${PANELS[0]}/autohide-behavior" 2>/dev/null || echo 1)
+
+case "$current" in
+    0) next=1; label="Auto-hide behind windows" ;;
+    1) next=2; label="Collapsed" ;;
+    *) next=0; label="Always visible" ;;
+esac
+
+if [ "$next" -eq 0 ]; then
+    reserve=true
+    no_reserve=false
+else
+    reserve=false
+    no_reserve=true
+fi
+
+for panel in "${PANELS[@]}"; do
+    xfconf-query -c xfce4-panel -p "/panels/${panel}/autohide-behavior" \
+        --create --type uint --set "$next"
+    xfconf-query -c xfce4-panel -p "/panels/${panel}/enable-struts" \
+        --create --type bool --set "$reserve"
+    xfconf-query -c xfce4-panel -p "/panels/${panel}/disable-struts" \
+        --create --type bool --set "$no_reserve"
+done
+
+if command -v notify-send >/dev/null 2>&1; then
+    notify-send -t 1500 -i blue9-remaster-strip-tab "Control Strip" "$label" || true
+else
+    printf '%s\n' "$label"
+fi

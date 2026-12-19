@@ -1,0 +1,27 @@
+# Program icon names.
+#
+# The Xfce programs name their icons org.xfce.<program>. NineIcons was drawn
+# before that naming, so it has nothing under those names and the menus fall
+# through to the modern icons that Xfce installs into hicolor. Where the
+# theme has a classic icon for the same program under an older name, that
+# icon is copied in under the new name.
+#
+# Format:  <name the program asks for>   <icon NineIcons already has>
+# Lines starting with # are ignored.
+#
+# Names without a classic counterpart in the theme are drawn by
+# mkiconsui.py instead and live in ui/apps.
+
+org.xfce.terminal                        utilities-terminal
+org.xfce.terminalemulator                utilities-terminal
+org.xfce.terminal-settings               utilities-terminal
+org.xfce.thunar                          system-file-manager
+org.xfce.filemanager                     system-file-manager
+org.xfce.mailreader                      internet-mail
+org.xfce.mousepad                        accessories-text-editor
+org.xfce.settings.manager                preferences-desktop
+org.xfce.settings.accessibility          preferences-desktop-accessibility
+org.xfce.settings.default-applications   application-default-icon
+org.xfce.xfdesktop                       preferences-desktop-wallpaper
+org.xfce.Dictionary                      accessories-dictionary
+org.xfce.catfish                         catfish

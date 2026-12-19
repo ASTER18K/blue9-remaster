@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Monitors
+Comment=Display settings
+Exec=xfce4-display-settings
+Icon=blue9-remaster-strip-monitors
+Terminal=false
+StartupNotify=false

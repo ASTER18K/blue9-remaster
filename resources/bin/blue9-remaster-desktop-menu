@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+#
+# blue9-remaster-desktop-menu
+#
+# Keep the Desktop menu (Files, Documents, Music, ...) in the global menu
+# after a click on the wallpaper or on a desktop icon.
+#
+# Why this is needed: the AppMenu plugin 25.04 looks at the active window in
+# this order (lib/appmenu-wnck.vala, lookup_menu): a registered DBusMenu,
+# then the _GTK_UNIQUE_BUS_NAME property, then the window type DESKTOP. Only
+# the last case shows the Desktop menu. xfdesktop 4.20 is a GtkApplication
+# and adds its desktop window to it (src/xfdesktop-application.c:
+# gtk_application_add_window), so that window carries _GTK_UNIQUE_BUS_NAME.
+# The plugin then treats the desktop as an ordinary GTK program, finds no
+# menu and shows the bare name "Xfdesktop". Right after login no window is
+# active, which is why the Desktop menu is there until the first click.
+#
+# This script removes that one property from the windows of xfdesktop. The
+# property tells other programs where the menus of a GTK program are, and
+# xfdesktop exports none. The script then waits for changes of the window
+# list, so a desktop window that is created later (xfdesktop restarted, a
+# monitor added) is handled as well.
+#
+# It is started from /etc/xdg/autostart and by the blue9-remaster user steps.
+# One copy per session: a second one exits at once.
+
+set -u
+
+PROP="_GTK_UNIQUE_BUS_NAME"
+
+command -v xprop >/dev/null 2>&1 || exit 0
+[ -n "${DISPLAY:-}" ] || exit 0
+
+lock="${XDG_RUNTIME_DIR:-/tmp}/blue9-remaster-desktop-menu.${DISPLAY}.lock"
+lock="${lock//:/_}"
+exec 9>"$lock" || exit 0
+flock -n 9 || exit 0
+
+# Windows that were looked at and do not belong to xfdesktop. Only the
+# windows of the current list are kept, because X reuses window ids.
+declare -A other=()
+
+fix() {
+    # $1 is one line of "xprop -root -spy _NET_CLIENT_LIST":
+    # _NET_CLIENT_LIST(WINDOW): window id # 0x800003, 0xa00025
+    local word id class
+    local -A still=()
+    for word in $1; do
+        id=${word%,}
+        case "$id" in
+            0x*) ;;
+            *) continue ;;
+        esac
+        if [ -n "${other[$id]:-}" ]; then
+            still[$id]=1
+            continue
+        fi
+        class=$(xprop -id "$id" WM_CLASS 2>/dev/null) || continue
+        case "$class" in
+            *'"xfdesktop"'*) xprop -id "$id" -remove "$PROP" 2>/dev/null ;;
+            *) still[$id]=1 ;;
+        esac
+    done
+    other=()
+    for id in "${!still[@]}"; do
+        other[$id]=1
+    done
+}
+
+# xprop -spy prints the list once and then again whenever it changes. It
+# ends with the X session. The lock is closed for it, and it is stopped
+# together with this script, so that nothing keeps the lock afterwards.
+exec 3< <(exec xprop -root -spy _NET_CLIENT_LIST 2>/dev/null 9>&-)
+spy=$!
+trap 'kill "$spy" 2>/dev/null' EXIT
+trap 'exit 0' TERM INT HUP
+
+while IFS= read -r line <&3; do
+    fix "$line"
+done
