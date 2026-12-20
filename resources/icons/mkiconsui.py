@@ -1268,6 +1268,66 @@ PLUS = merge(rect(6, 2, 9, 13, "n"), rect(2, 6, 13, 9, "n"))
 MINUS = rect(2, 6, 13, 9, "r")
 RGB = [rect(1, 1, 8, 8, "r"), rect(4, 4, 11, 11, "n"), rect(7, 7, 14, 14, "b")]
 
+# ----------------------------------------------------------- input methods --
+# The tray icon of fcitx5 shows the current input method. It is drawn as a
+# key cap with the character of the current mode. The characters are the
+# bitmaps of PixelMplus10 (kana, Latin) and Galmuri9 (hangul), the pixel
+# fonts this theme installs for Japanese and Korean text.
+KEYCAP = grid("""
+................
+..wwwwwwwwwwww..
+.wwwwwwwwwwwwww.
+.wwwwwwwwwwwwww.
+.wwwwwwwwwwwwww.
+.wwwwwwwwwwwwww.
+.wwwwwwwwwwwwww.
+.wwwwwwwwwwwwww.
+.wwwwwwwwwwwwww.
+.wwwwwwwwwwwwww.
+.wwwwwwwwwwwwww.
+.wwwwwwwwwwwwww.
+.wwwwwwwwwwwwww.
+.wwwwwwwwwwwwww.
+..wwwwwwwwwwww..
+................
+""")
+# The grey cap stands for direct input, where the input method is switched off.
+KEYCAP_OFF = swap(KEYCAP, {"w": "g"})
+IM_HIRAGANA = ["...K.....", "...K.....", "KKKKKKKKK", "...K.....", "..KKKKK..",
+               ".KK..K.K.", "K.K.K...K", "K.K.K...K", ".KKK...K.", ".....KK.."]
+IM_KATAKANA = ["KKKKKKKK", ".......K", "...K..K.", "...K.K..", "...K....", "...K....", "..K.....", "KK......"]
+IM_KATAKANA_HALF = ["KKKK", "...K", "...K", ".K.K", ".KK.", ".K..", "K...", "K..."]
+IM_LATIN = [".KK.", "K..K", "K..K", "KKKK", "K..K", "K..K", "K..K"]
+IM_LATIN_FULL = ["...K...", "...K...", "..K.K..", "..K.K..", ".K...K.", ".KKKKK.", "K.....K", "K.....K"]
+IM_HANGUL = ["..K....K.", "KKKKKK.K.", ".KKK...KK", "K...K..K.", ".KKK...K.",
+             ".......K.", ".K.......", ".K.......", ".KKKKKKK."]
+
+
+def keycap(glyph, x, y, cap=KEYCAP):
+    """A key cap with a character on it. The character is a layer of its own,
+    so the cap is shaded as one flat face."""
+    return [cap, stamp(blank(), x, y, glyph)]
+
+
+def input_methods():
+    mozc = {
+        "": keycap(IM_HIRAGANA, 3, 3),
+        "hiragana": keycap(IM_HIRAGANA, 3, 3),
+        "katakana_full": keycap(IM_KATAKANA, 4, 4),
+        "katakana_half": keycap(IM_KATAKANA_HALF, 6, 4),
+        "alpha_full": keycap(IM_LATIN_FULL, 4, 4),
+        "alpha_half": keycap(IM_LATIN, 6, 4),
+        "direct": keycap(IM_LATIN, 6, 4, KEYCAP_OFF),
+    }
+    icons = {"fcitx-hangul": keycap(IM_HANGUL, 3, 3)}
+    for mode, layers in mozc.items():
+        # Mozc 2.29 names its icons fcitx_mozc_hiragana, older versions
+        # fcitx-mozc-hiragana.
+        name = "fcitx_mozc_" + mode if mode else "fcitx_mozc"
+        icons[name] = layers
+        icons[name.replace("_", "-")] = layers
+    return icons
+
 
 def with_badge(base, pattern, x=9, y=9):
     layers = list(base) if isinstance(base[0], list) else [base]
@@ -1393,7 +1453,7 @@ def actions():
 
 
 def apps():
-    return {
+    icons = {
         "org.xfce.appfinder": [MAGNIFIER],
         "org.xfce.webbrowser": [GLOBE],
         "org.xfce.settings.appearance": [BRUSH],
@@ -1439,6 +1499,8 @@ def apps():
                                                             "KDWWDKKDAADKKK", "KDDDDKKDDDDKKK", "KKKKKKKKKKKKKK"])],
         "org.xfce.panel.windowmenu": with_badge(WINDOW, B_DOWN),
     }
+    icons.update(input_methods())
+    return icons
 
 
 def categories():
@@ -1458,6 +1520,9 @@ def devices():
     return {
         "printer": [PRINTER],
         "input-keyboard": [KEYBOARD],
+        # The name fcitx5 gives the tray for a keyboard layout without an
+        # input method. Without it the tray shows the line drawing of Adwaita.
+        "input-keyboard-symbolic": [KEYBOARD],
         "input-mouse": [MOUSE],
         "video-display": [MONITOR],
         "media-optical": [CD],

@@ -31,7 +31,8 @@ back with `xfce4-panel-profiles load .../blue9-remaster.tar.bz2`.
     icons/src/*-32.txt      32x32 ASCII dumps of the session icons
     icons/status/16,32,48/  tray icons: volume, battery, network, notification
     icons/ui/actions/       icons for menus, context menus and toolbars
-    icons/ui/apps/          settings and program icons (org.xfce.* names)
+    icons/ui/apps/          settings and program icons (org.xfce.* names),
+                            input method icons of fcitx5
     icons/ui/categories/    menu categories
     icons/ui/devices/       printer, keyboard, mouse, display, disks
     icons/ui/status/        dialog icons: information, question, error
@@ -243,6 +244,35 @@ icons, so those requests went to the line drawings of Adwaita.
 
 After installation 46 of the same 52 names resolve inside NineIcons. The rest
 belong to programs that are not part of Xfce.
+
+## Input method icons
+
+fcitx5 shows the current input method in the tray and asks the icon theme for
+the icon by name. Mozc and Hangul install their icons into hicolor: orange
+squares for the Mozc modes and a three-coloured circle for Hangul.
+
+`mkiconsui.py` draws a key cap for each of those names, with the character of
+the mode on it:
+
+    fcitx_mozc, fcitx_mozc_hiragana    あ
+    fcitx_mozc_katakana_full           ア
+    fcitx_mozc_katakana_half           ｱ
+    fcitx_mozc_alpha_full              Ａ
+    fcitx_mozc_alpha_half              A
+    fcitx_mozc_direct                  A on a grey cap
+    fcitx-hangul                       한
+
+Mozc 2.29 (Debian 13) uses the names with underscores. Mozc 2.28
+(Ubuntu 24.04) uses hyphens, for example `fcitx-mozc-hiragana`. Both sets are
+installed. The characters are the bitmaps of PixelMplus10 and Galmuri9.
+
+For a keyboard layout without an input method fcitx5 asks for
+`input-keyboard-symbolic`. NineIcons has no icon under that name, so the tray
+showed the line drawing of Adwaita. The keyboard in `icons/ui/devices` is now
+installed under that name as well.
+
+The icons inside the menu of the tray icon (Mozc tools, Hanja mode) are not
+redrawn.
 
 ## Tray and Control Strip icons
 

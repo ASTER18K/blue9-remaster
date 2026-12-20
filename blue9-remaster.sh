@@ -57,7 +57,7 @@ set -euo pipefail
 # reads it from this line, the system step writes it to VERSION_STAMP, and
 # "update" compares that stamp with the latest release. Bump it for every
 # release, however small.
-VERSION="1.0.0"
+VERSION="1.0.1"
 
 # Where releases are published: "owner/name" of the GitHub repository. While
 # this is empty, "version" reports only what is installed and "update" stops

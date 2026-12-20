@@ -14,7 +14,8 @@ installed.
   splash
 - Optional panel layout with a Mac OS 9 Control Strip and an Application
   Switcher
-- Pixel icons for menus, toolbars and settings
+- Pixel icons for menus, toolbars, settings and the fcitx5 input method
+  indicator (Mozc, Hangul)
 - Event sounds and the Blue9 fastfetch logo
 - Application Finder on a tap of the Super key
 - Window tiling at the screen edges
@@ -34,8 +35,8 @@ installed.
 
 Download `blue9-remaster-<version>.tar.gz` from the Releases page.
 
-    tar xzf blue9-remaster-1.0.0.tar.gz
-    cd blue9-remaster-1.0.0
+    tar xzf blue9-remaster-1.0.1.tar.gz
+    cd blue9-remaster-1.0.1
     sudo ./blue9-remaster.sh system
 
 The system step asks two things, once each:
@@ -159,3 +160,33 @@ configuration is kept next to the new file with the suffix
 
 The boot splash is set with `plymouth-set-default-theme` on Debian and Fedora
 and with `update-alternatives` on Ubuntu.
+
+## Credits
+
+blue9-remaster reproduces [Blue9](https://github.com/winblues/blue9)
+(Apache-2.0). Two files are derived from Blue9 at commit `32c23bb`:
+
+- `blue9-remaster.sh`, from the Blue9 build scripts and configuration files
+  listed in its header
+- `resources/panel/config.txt`, which extends the Blue9 panel layout with the
+  Control Strip and the Application Switcher
+
+The system step downloads the works below from their own repositories. Their
+files are not stored in this repository. The License column is what each
+source states at the version the script pins.
+
+| Work | Used for | Source | License |
+|---|---|---|---|
+| Blue9 | panel layout, fastfetch logo | [winblues/blue9](https://github.com/winblues/blue9) | Apache-2.0 |
+| Platinum9.1 | NineIcons icon theme, Charcoal and Monaco fonts, wallpapers | [timnetworks/Platinum9](https://github.com/timnetworks/Platinum9), an expansion of [Platinum9](https://github.com/grassmunk/Platinum9) by grassmunk | not stated |
+| System8 | boot splash | [vladkorotnev/System8](https://github.com/vladkorotnev/System8), taken from the Platinum9.1 archive | not stated |
+| Mac OS 9 | GTK theme | [B00merang-Project/Mac-OS-9](https://github.com/B00merang-Project/Mac-OS-9) | GPL-3.0 |
+| xfwm4-themes 4.10.0 | Platinum window theme | [Xfce](https://archive.xfce.org/src/art/xfwm4-themes/4.10/) | GPL-3.0 |
+| CaskaydiaMono Nerd Font | terminal font | [ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts) | OFL-1.1 |
+| Galmuri | Korean font | [quiple/galmuri](https://github.com/quiple/galmuri) | OFL-1.1 |
+| PixelMplus | Japanese font | [itouhiro/PixelMplus](https://github.com/itouhiro/PixelMplus) | M+ FONT LICENSE |
+
+Everything else was made for this project: all icons in `resources/icons`
+(tray, menus, toolbars, settings, file types, session, input method), the
+Control Strip and Application Switcher panels, the helper scripts in
+`resources/bin` and `tools/make-release.sh`.
